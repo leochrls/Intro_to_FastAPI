@@ -57,7 +57,23 @@ L'application est divisée en 5 onglets principaux, chacun correspondant à une 
 
 ---
 
-## 🛠️ Installation & Démarrage
+## � Installation via Docker (Recommandé)
+
+Le projet contient une configuration **Docker Compose** prête à l'emploi. C'est la méthode la plus simple pour lancer l'application sans gérer les dépendances Python manuellement.
+
+### 1. Lancer l'application
+```bash
+docker-compose up --build
+```
+*Cette commande va construire les images pour le Backend et le Frontend, et les lancer simultanément.*
+
+### 2. Accéder à l'application
+*   **Frontend (Dash)** : http://localhost:8050
+*   **Backend (FastAPI)** : http://localhost:8000/docs
+
+---
+
+## �🛠️ Installation & Démarrage (Manuel)
 
 ### Pré-requis
 *   Python 3.9+
@@ -106,7 +122,8 @@ Vous pouvez tester chaque module individuellement si besoin :
 *   **Multivarié** : `python test/test_mv.py`
 *   **Machine Learning** : `python test/test_ml.py`
 *   **Tuning/Explain** : `python test/test_ml2.py`
-*   ~~**Notebook** : Un notebook de démonstration est également disponible à la racine.~~ (Si applicable)
+*   **Pipeline Complet** : `python test/test_complet.py`
+*   **Notebook** : Un notbeook de démosntration est également disponible.
 
 ---
 
@@ -137,6 +154,3 @@ tp_02/
 ```
 
 ---
-
-**Auteur** : [Votre Nom / Groupe]
-**Cours** : Datasciences & Architecture Web
