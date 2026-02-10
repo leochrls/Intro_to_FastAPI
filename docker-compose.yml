@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  # Service Backend (API)
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fastapi_backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data  # Persistance des données sur le PC hôte
+    networks:
+      - data-network
+
+  # Service Frontend (Dash)
+  dash:
+    build:
+      context: .
+      dockerfile: Dockerfile.dash
+    container_name: dash_frontend
+    ports:
+      - "8050:8050"
+    environment:
+      # C'est ici qu'on dit à Dash où trouver l'API (nom du service 'api')
+      - API_URL=http://api:8000
+      # Force Dash à écouter sur 0.0.0.0 pour être accessible hors du conteneur
+      - HOST=0.0.0.0 
+    depends_on:
+      - api
+    networks:
+      - data-network
+
+networks:
+  data-network:
+    driver: bridge
